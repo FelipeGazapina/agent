@@ -1,12 +1,14 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import rehypeReact from "rehype-react";
+import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 
 export const chatMessageMarkdown = unified()
   .use(remarkParse)
+  .use(remarkGfm)
   .use(remarkRehype)
   .use(rehypeReact, {
     Fragment,
@@ -72,6 +74,29 @@ export const chatMessageMarkdown = unified()
       ),
       strong: (props: ComponentPropsWithoutRef<"strong">) => (
         <strong className="font-semibold" {...props} />
+      ),
+      table: (props: ComponentPropsWithoutRef<"table">) => (
+        <div className="border-border/60 mb-2 overflow-x-auto rounded-md border last:mb-0">
+          <table className="w-full border-collapse text-sm" {...props} />
+        </div>
+      ),
+      thead: (props: ComponentPropsWithoutRef<"thead">) => (
+        <thead className="bg-muted/40" {...props} />
+      ),
+      tbody: (props: ComponentPropsWithoutRef<"tbody">) => (
+        <tbody className="[&_tr:last-child]:border-0" {...props} />
+      ),
+      tr: (props: ComponentPropsWithoutRef<"tr">) => (
+        <tr className="border-border/60 border-b" {...props} />
+      ),
+      th: (props: ComponentPropsWithoutRef<"th">) => (
+        <th
+          className="text-muted-foreground whitespace-nowrap px-3 py-2 text-left text-xs font-semibold"
+          {...props}
+        />
+      ),
+      td: (props: ComponentPropsWithoutRef<"td">) => (
+        <td className="px-3 py-2 align-top text-sm" {...props} />
       ),
       ul: (props: ComponentPropsWithoutRef<"ul">) => (
         <ul className="mb-2 list-disc space-y-1 pl-5 last:mb-0" {...props} />
